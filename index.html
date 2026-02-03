@@ -17,7 +17,13 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
         
         .container {
@@ -27,17 +33,35 @@
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 500px;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         
         .version-badge {
             display: inline-block;
-            background: #667eea;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
             padding: 8px 20px;
             border-radius: 50px;
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
         
         h1 {
@@ -62,20 +86,31 @@
             align-items: center;
             margin: 15px 0;
             padding: 15px;
-            background: #f7fafc;
+            background: #fff5f5;
             border-radius: 10px;
+            border-left: 4px solid #f5576c;
         }
         
         .feature-icon {
             width: 40px;
             height: 40px;
-            background: #667eea;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-right: 15px;
             font-size: 20px;
+        }
+        
+        .new-badge {
+            background: #48bb78;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+            font-weight: 600;
         }
         
         .timestamp {
@@ -87,22 +122,31 @@
 </head>
 <body>
     <div class="container">
-        <div class="version-badge">Version 1.0 - Production</div>
-        <h1>🚀 Main Branch</h1>
-        <p>This is the <strong>stable production</strong> version of your application.</p>
+        <div class="version-badge">Version 2.0 - Canary 🐤</div>
+        <h1>🎉 Canary Branch</h1>
+        <p>This is the <strong>NEW experimental</strong> version with exciting features!</p>
         
         <div class="features">
             <div class="feature">
-                <div class="feature-icon">✅</div>
-                <div>Stable and tested</div>
+                <div class="feature-icon">✨</div>
+                <div>
+                    New gradient animations
+                    <span class="new-badge">NEW</span>
+                </div>
             </div>
             <div class="feature">
-                <div class="feature-icon">🛡️</div>
-                <div>Production ready</div>
+                <div class="feature-icon">🎨</div>
+                <div>
+                    Improved design
+                    <span class="new-badge">NEW</span>
+                </div>
             </div>
             <div class="feature">
-                <div class="feature-icon">⚡</div>
-                <div>High performance</div>
+                <div class="feature-icon">🚀</div>
+                <div>
+                    Enhanced performance
+                    <span class="new-badge">NEW</span>
+                </div>
             </div>
         </div>
         
